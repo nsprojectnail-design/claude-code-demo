@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lueur ネイルサロン｜指先から、私を整える。</title>
+<meta name="description" content="淡いベージュに包まれた、大人のためのプライベートネイルサロン Lueur（ルウール）。完全予約制・お一人さま貸切で、あなたの毎日に寄り添う指先をデザインします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Design tokens
+   ============================================================ */
+:root{
+  --beige-50:#FDFAF6;
+  --beige-100:#F7F1E8;
+  --beige-200:#F0E6D8;
+  --beige-300:#E4D5C1;
+  --beige-400:#D3BFA5;
+  --mocha-500:#B79A7B;
+  --mocha-600:#9A7B5C;
+  --mocha-700:#7A5F45;
+  --ink-900:#3B322A;
+  --ink-700:#5C5044;
+  --ink-500:#867a6c;
+  --white:#FFFFFF;
+
+  --shadow-sm:0 1px 2px rgba(90,70,50,.06), 0 4px 12px rgba(90,70,50,.05);
+  --shadow-md:0 8px 30px rgba(90,70,50,.10);
+  --shadow-lg:0 24px 60px rgba(90,70,50,.14);
+
+  --radius-sm:8px;
+  --radius-md:16px;
+  --radius-lg:28px;
+  --radius-pill:999px;
+
+  --serif:"Cormorant Garamond","Noto Serif JP",'Hiragino Mincho ProN',serif;
+  --sans:"Noto Sans JP",'Hiragino Sans','Helvetica Neue',Arial,sans-serif;
+
+  --shell:1140px;
+  --gutter:clamp(20px,5vw,40px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.9;
+  color:var(--ink-900);
+  background:var(--beige-100);
+  letter-spacing:.02em;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.4;letter-spacing:.04em;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+button,input,select,textarea{font:inherit;color:inherit;}
+
+.shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--gutter);}
+
+/* ============================================================
+   Section heading
+   ============================================================ */
+.section{padding:clamp(72px,11vw,132px) 0;position:relative;}
+.section--tint{background:var(--beige-50);}
+.section--deep{background:var(--beige-200);}
+
+.eyebrow{
+  display:inline-block;
+  font-family:var(--serif);
+  font-size:13px;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--mocha-600);
+  margin-bottom:14px;
+}
+.eyebrow::before{
+  content:"";
+  display:inline-block;
+  width:26px;height:1px;
+  background:var(--mocha-500);
+  vertical-align:middle;
+  margin-right:12px;
+  transform:translateY(-2px);
+}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(28px,4.4vw,42px);
+  font-weight:400;
+  letter-spacing:.08em;
+  margin-bottom:16px;
+}
+.section-title .jp{
+  display:block;
+  font-family:var(--sans);
+  font-size:clamp(13px,1.6vw,15px);
+  letter-spacing:.28em;
+  color:var(--ink-500);
+  margin-top:12px;
+  font-weight:400;
+}
+.section-lead{
+  max-width:44em;
+  color:var(--ink-700);
+  font-size:15px;
+  line-height:2.1;
+}
+.head-center{text-align:center;}
+.head-center .section-lead{margin-inline:auto;}
+.head-center .eyebrow::after{
+  content:"";
+  display:inline-block;
+  width:26px;height:1px;
+  background:var(--mocha-500);
+  vertical-align:middle;
+  margin-left:12px;
+  transform:translateY(-2px);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn{
+  --btn-bg:var(--mocha-600);
+  --btn-fg:var(--white);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 34px;
+  border:1px solid transparent;
+  border-radius:var(--radius-pill);
+  background:var(--btn-bg);
+  color:var(--btn-fg);
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:.14em;
+  cursor:pointer;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s var(--ease), color .3s var(--ease);
+  box-shadow:var(--shadow-sm);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);background:var(--mocha-700);}
+.btn:focus-visible{outline:2px solid var(--mocha-700);outline-offset:3px;}
+.btn--ghost{
+  --btn-bg:transparent;
+  --btn-fg:var(--ink-900);
+  border-color:var(--beige-400);
+}
+.btn--ghost:hover{background:var(--white);color:var(--mocha-700);}
+.btn--lg{padding:18px 44px;font-size:15px;}
+.btn--block{width:100%;}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.header{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:100;
+  transition:background .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease);
+  padding:22px 0;
+}
+.header.is-stuck{
+  background:rgba(253,250,246,.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 rgba(180,160,140,.28);
+  padding:12px 0;
+}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.logo{display:flex;flex-direction:column;line-height:1.1;}
+.logo__mark{
+  font-family:var(--serif);
+  font-size:24px;
+  letter-spacing:.22em;
+  color:var(--ink-900);
+}
+.logo__sub{
+  font-size:9.5px;
+  letter-spacing:.34em;
+  color:var(--mocha-600);
+  margin-top:5px;
+}
+.nav{display:flex;align-items:center;gap:30px;}
+.nav__link{
+  position:relative;
+  font-size:12.5px;
+  letter-spacing:.2em;
+  color:var(--ink-700);
+  padding:4px 0;
+  transition:color .3s var(--ease);
+}
+.nav__link::after{
+  content:"";
+  position:absolute;left:0;bottom:0;
+  width:100%;height:1px;
+  background:var(--mocha-600);
+  transform:scaleX(0);
+  transform-origin:right;
+  transition:transform .4s var(--ease);
+}
+.nav__link:hover{color:var(--mocha-700);}
+.nav__link:hover::after{transform:scaleX(1);transform-origin:left;}
+.header .btn{padding:12px 26px;font-size:12.5px;}
+
+.nav-toggle{
+  display:none;
+  width:44px;height:44px;
+  border:1px solid var(--beige-400);
+  border-radius:50%;
+  background:rgba(255,255,255,.6);
+  cursor:pointer;
+  padding:0;
+  position:relative;
+}
+.nav-toggle span{
+  position:absolute;left:50%;
+  width:18px;height:1px;
+  background:var(--ink-900);
+  transform:translateX(-50%);
+  transition:transform .35s var(--ease), opacity .2s var(--ease);
+}
+.nav-toggle span:nth-child(1){top:17px;}
+.nav-toggle span:nth-child(2){top:22px;}
+.nav-toggle span:nth-child(3){top:27px;}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateX(-50%) translateY(5px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateX(-50%) translateY(-5px) rotate(-45deg);}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding:120px 0 80px;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 78% 18%, #FBF4EA 0%, rgba(251,244,234,0) 58%),
+    radial-gradient(90% 80% at 10% 82%, #F3E7D7 0%, rgba(243,231,215,0) 60%),
+    linear-gradient(168deg,#FDFAF6 0%,#F5EDE1 46%,#EDE0CE 100%);
+}
+.hero__grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(32px,6vw,72px);
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.hero__tag{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 18px;
+  border:1px solid var(--beige-400);
+  border-radius:var(--radius-pill);
+  background:rgba(255,255,255,.55);
+  font-size:11.5px;
+  letter-spacing:.22em;
+  color:var(--mocha-700);
+  margin-bottom:28px;
+}
+.hero__tag i{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--mocha-500);
+  display:inline-block;
+}
+.hero__copy{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(38px,7.4vw,74px);
+  line-height:1.28;
+  letter-spacing:.06em;
+  margin-bottom:26px;
+}
+.hero__copy em{
+  font-style:normal;
+  color:var(--mocha-700);
+  position:relative;
+  white-space:nowrap;
+}
+.hero__copy em::after{
+  content:"";
+  position:absolute;
+  left:.02em;right:.3em;bottom:.02em;
+  height:.14em;
+  background:linear-gradient(90deg, rgba(183,154,123,.55), rgba(183,154,123,.08));
+  border-radius:var(--radius-pill);
+  z-index:-1;
+}
+.hero__sub{
+  max-width:30em;
+  color:var(--ink-700);
+  font-size:15px;
+  line-height:2.15;
+  margin-bottom:38px;
+}
+.hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px;}
+.hero__meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 36px;
+  padding-top:26px;
+  border-top:1px solid rgba(180,160,140,.35);
+}
+.hero__meta div{padding:6px 0;}
+.hero__meta dt{
+  font-size:10.5px;
+  letter-spacing:.24em;
+  color:var(--mocha-600);
+  margin-bottom:4px;
+}
+.hero__meta dd{
+  margin:0;
+  font-family:var(--serif);
+  font-size:19px;
+  letter-spacing:.06em;
+}
+
+/* Hero visual — CSS/SVG only, no external assets */
+.hero__visual{position:relative;aspect-ratio:4/5;}
+.hero__card{
+  position:absolute;
+  inset:0;
+  border-radius:200px 200px 24px 24px;
+  background:linear-gradient(150deg,#F4E9DA 0%,#E7D6C0 55%,#DCC7AC 100%);
+  box-shadow:var(--shadow-lg);
+  overflow:hidden;
+}
+.hero__card::after{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:190px 190px 14px 14px;
+  pointer-events:none;
+}
+.hero__blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(2px);
+  mix-blend-mode:soft-light;
+}
+.hero__blob--a{width:56%;height:38%;background:#FFF6EA;top:14%;left:-8%;}
+.hero__blob--b{width:44%;height:30%;background:#C8A986;bottom:12%;right:-6%;opacity:.7;}
+.hero__badge{
+  position:absolute;
+  left:-6%;bottom:9%;
+  background:rgba(253,250,246,.95);
+  backdrop-filter:blur(8px);
+  border-radius:var(--radius-md);
+  padding:18px 22px;
+  box-shadow:var(--shadow-md);
+  text-align:center;
+  min-width:154px;
+}
+.hero__badge strong{
+  display:block;
+  font-family:var(--serif);
+  font-size:32px;
+  line-height:1;
+  color:var(--mocha-700);
+  margin-bottom:6px;
+}
+.hero__badge span{font-size:11px;letter-spacing:.16em;color:var(--ink-500);}
+.hero__stamp{
+  position:absolute;
+  right:-4%;top:6%;
+  width:112px;height:112px;
+  animation:spin 26s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hero__scroll{
+  position:absolute;
+  left:50%;bottom:26px;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:10px;letter-spacing:.3em;color:var(--mocha-600);
+  z-index:2;
+}
+.hero__scroll i{
+  width:1px;height:52px;
+  background:linear-gradient(180deg,var(--mocha-500),rgba(183,154,123,0));
+  display:block;
+  animation:drop 2.2s var(--ease) infinite;
+  transform-origin:top;
+}
+@keyframes drop{0%{transform:scaleY(0);}45%{transform:scaleY(1);}100%{transform:scaleY(1);opacity:0;}}
+
+/* ============================================================
+   Concept
+   ============================================================ */
+.concept__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+  margin-top:56px;
+}
+.card{
+  background:var(--white);
+  border:1px solid rgba(211,191,165,.4);
+  border-radius:var(--radius-md);
+  padding:38px 32px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+.card__num{
+  font-family:var(--serif);
+  font-size:13px;
+  letter-spacing:.3em;
+  color:var(--mocha-500);
+  display:block;
+  margin-bottom:20px;
+}
+.card__icon{
+  width:52px;height:52px;
+  border-radius:50%;
+  background:var(--beige-100);
+  display:grid;place-items:center;
+  margin-bottom:22px;
+  color:var(--mocha-700);
+}
+.card h3{
+  font-size:18px;
+  font-weight:500;
+  letter-spacing:.08em;
+  margin-bottom:12px;
+}
+.card p{font-size:14px;color:var(--ink-700);line-height:2.05;}
+
+/* ============================================================
+   Menu / Price
+   ============================================================ */
+.price-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:44px 0 34px;
+}
+.price-tab{
+  padding:11px 26px;
+  border:1px solid var(--beige-400);
+  border-radius:var(--radius-pill);
+  background:transparent;
+  font-size:13px;
+  letter-spacing:.14em;
+  color:var(--ink-700);
+  cursor:pointer;
+  transition:all .3s var(--ease);
+}
+.price-tab:hover{border-color:var(--mocha-500);color:var(--mocha-700);}
+.price-tab[aria-selected="true"]{
+  background:var(--mocha-600);
+  border-color:var(--mocha-600);
+  color:var(--white);
+}
+.price-panel[hidden]{display:none;}
+
+.price-table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--white);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.price-table caption{
+  caption-side:top;
+  text-align:left;
+  padding:24px 30px 4px;
+  font-size:12px;
+  letter-spacing:.2em;
+  color:var(--mocha-600);
+  background:var(--white);
+}
+.price-table th,
+.price-table td{
+  padding:20px 30px;
+  text-align:left;
+  border-bottom:1px solid rgba(211,191,165,.38);
+  vertical-align:top;
+}
+.price-table thead th{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.2em;
+  color:var(--mocha-600);
+  background:var(--beige-50);
+  padding-block:14px;
+  white-space:nowrap;
+}
+.price-table tbody tr:last-child th,
+.price-table tbody tr:last-child td{border-bottom:0;}
+.price-table tbody tr{transition:background .3s var(--ease);}
+.price-table tbody tr:hover{background:var(--beige-50);}
+.price-table tbody th{font-weight:500;font-size:15px;letter-spacing:.04em;}
+.price-table tbody th small{
+  display:block;
+  font-weight:400;
+  font-size:12.5px;
+  color:var(--ink-500);
+  letter-spacing:.02em;
+  margin-top:6px;
+  line-height:1.8;
+}
+.price-table .col-time{white-space:nowrap;font-size:13.5px;color:var(--ink-700);}
+.price-table .col-price{
+  white-space:nowrap;
+  text-align:right;
+  font-family:var(--serif);
+  font-size:22px;
+  letter-spacing:.04em;
+  color:var(--mocha-700);
+}
+.price-table .col-price small{
+  font-family:var(--sans);
+  font-size:11px;
+  color:var(--ink-500);
+  margin-left:3px;
+  letter-spacing:.06em;
+}
+.tag-pop{
+  display:inline-block;
+  margin-left:10px;
+  padding:3px 10px;
+  border-radius:var(--radius-pill);
+  background:var(--beige-200);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--mocha-700);
+  vertical-align:middle;
+}
+.price-note{
+  margin-top:22px;
+  font-size:12.5px;
+  line-height:2;
+  color:var(--ink-500);
+}
+.price-note li{padding-left:1.1em;position:relative;}
+.price-note li::before{content:"※";position:absolute;left:0;color:var(--mocha-500);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius-md);}
+
+/* ============================================================
+   Voice
+   ============================================================ */
+.voice__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+  margin-top:52px;
+}
+.voice-card{
+  background:var(--beige-50);
+  border-radius:var(--radius-md);
+  padding:34px 30px;
+  border:1px solid rgba(211,191,165,.4);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.voice-card__stars{color:var(--mocha-500);letter-spacing:.24em;font-size:13px;}
+.voice-card p{font-size:14px;line-height:2.05;color:var(--ink-700);flex:1;}
+.voice-card footer{
+  display:flex;align-items:center;gap:12px;
+  font-size:12px;letter-spacing:.1em;color:var(--ink-500);
+}
+.voice-card footer i{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--beige-300);
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:14px;font-style:normal;color:var(--mocha-700);
+}
+
+/* ============================================================
+   Contact
+   ============================================================ */
+.contact__grid{
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(32px,5vw,64px);
+  margin-top:56px;
+  align-items:start;
+}
+.info-list{display:grid;gap:26px;}
+.info-item{display:flex;gap:16px;}
+.info-item i{
+  flex:none;
+  width:42px;height:42px;
+  border-radius:50%;
+  background:var(--white);
+  display:grid;place-items:center;
+  color:var(--mocha-700);
+  box-shadow:var(--shadow-sm);
+}
+.info-item dt{
+  font-size:10.5px;letter-spacing:.24em;color:var(--mocha-600);margin-bottom:5px;
+}
+.info-item dd{margin:0;font-size:14.5px;line-height:1.95;}
+.info-item dd small{display:block;font-size:12.5px;color:var(--ink-500);margin-top:3px;}
+
+.form{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  padding:clamp(28px,4vw,44px);
+  box-shadow:var(--shadow-md);
+  border:1px solid rgba(211,191,165,.4);
+}
+.field{margin-bottom:22px;}
+.field label{
+  display:block;
+  font-size:12px;
+  letter-spacing:.16em;
+  color:var(--ink-700);
+  margin-bottom:9px;
+}
+.req{
+  display:inline-block;
+  margin-left:8px;
+  padding:2px 8px;
+  border-radius:var(--radius-pill);
+  background:var(--beige-200);
+  color:var(--mocha-700);
+  font-size:10px;
+  letter-spacing:.1em;
+}
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  padding:14px 16px;
+  border:1px solid var(--beige-300);
+  border-radius:var(--radius-sm);
+  background:var(--beige-50);
+  font-size:14.5px;
+  transition:border-color .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+}
+.field textarea{min-height:130px;resize:vertical;line-height:1.9;}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mocha-600) 50%),linear-gradient(135deg,var(--mocha-600) 50%,transparent 50%);background-position:calc(100% - 20px) 22px, calc(100% - 15px) 22px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:44px;}
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  outline:none;
+  background:var(--white);
+  border-color:var(--mocha-500);
+  box-shadow:0 0 0 3px rgba(183,154,123,.18);
+}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.check{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  font-size:12.5px;
+  color:var(--ink-700);
+  line-height:1.85;
+  margin-bottom:24px;
+}
+.check input{width:17px;height:17px;flex:none;margin-top:4px;accent-color:var(--mocha-600);}
+.check a{border-bottom:1px solid var(--beige-400);}
+.form__note{
+  margin-top:16px;
+  font-size:11.5px;
+  color:var(--ink-500);
+  text-align:center;
+  line-height:1.9;
+}
+.form__done{
+  display:none;
+  margin-top:20px;
+  padding:16px 18px;
+  border-radius:var(--radius-sm);
+  background:var(--beige-100);
+  border:1px solid var(--beige-300);
+  font-size:13px;
+  line-height:1.9;
+  color:var(--mocha-700);
+}
+.form__done.is-visible{display:block;}
+
+/* ============================================================
+   CTA band + Footer
+   ============================================================ */
+.cta{
+  background:linear-gradient(140deg,#E8DAC6 0%,#DCC8AE 100%);
+  text-align:center;
+  padding:clamp(64px,9vw,104px) 0;
+}
+.cta h2{
+  font-family:var(--serif);
+  font-size:clamp(26px,4vw,40px);
+  letter-spacing:.08em;
+  margin-bottom:16px;
+}
+.cta p{color:var(--ink-700);font-size:14.5px;margin-bottom:32px;}
+
+.footer{background:var(--ink-900);color:#E8DECF;padding:64px 0 28px;}
+.footer__grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) repeat(auto-fit,minmax(150px,1fr));
+  gap:36px;
+  padding-bottom:40px;
+  border-bottom:1px solid rgba(232,222,207,.16);
+}
+.footer .logo__mark{color:#F5EDE1;}
+.footer .logo__sub{color:#BFA98D;}
+.footer p{font-size:13px;color:#BDB2A3;line-height:2;margin-top:18px;}
+.footer h4{font-size:11px;letter-spacing:.24em;color:#BFA98D;margin-bottom:16px;}
+.footer li{margin-bottom:11px;font-size:13px;}
+.footer li a{color:#DED3C3;transition:color .3s var(--ease);}
+.footer li a:hover{color:var(--white);}
+.footer__base{
+  display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;align-items:center;
+  padding-top:22px;
+  font-size:11.5px;color:#9C9084;letter-spacing:.08em;
+}
+
+/* ============================================================
+   Reveal animation
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.is-in{opacity:1;transform:none;}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:960px){
+  .hero{
+    min-height:auto;
+    align-items:flex-start;
+    padding:126px 0 84px;
+  }
+  .hero__grid{grid-template-columns:1fr;text-align:left;}
+  .hero__visual{
+    order:-1;
+    width:min(100%,430px);
+    margin:0 auto 14px;
+    aspect-ratio:4/3.1;
+  }
+  .hero__card{border-radius:150px 150px 24px 24px;}
+  .hero__stamp{width:82px;height:82px;right:3%;top:5%;}
+  .hero__badge{left:5%;bottom:7%;padding:14px 18px;min-width:150px;}
+  .hero__scroll{display:none;}
+  .contact__grid{grid-template-columns:1fr;}
+}
+@media (max-width:820px){
+  html{scroll-padding-top:74px;}
+  .nav-toggle{display:block;}
+  .header__inner > .btn{display:none;}
+  .nav{
+    position:fixed;
+    inset:0 0 0 auto;
+    width:min(84vw,330px);
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:26px;
+    padding:0 34px;
+    background:var(--beige-50);
+    box-shadow:var(--shadow-lg);
+    transform:translateX(100%);
+    transition:transform .5s var(--ease);
+  }
+  .nav.is-open{transform:none;}
+  .nav__link{font-size:15px;letter-spacing:.16em;}
+  .nav .btn{margin-top:10px;}
+  .header .btn{display:inline-flex;}
+}
+@media (max-width:600px){
+  .hero{padding:112px 0 72px;}
+  .hero__meta{gap:0 26px;}
+  .hero__actions .btn{width:100%;}
+  .field-row{grid-template-columns:1fr;}
+  .price-table th,.price-table td{padding:16px 18px;}
+  .price-table .col-price{font-size:19px;}
+  .footer__grid{grid-template-columns:1fr 1fr;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition-duration:.01ms !important;}
+  html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="shell header__inner">
+    <a href="#top" class="logo" aria-label="Lueur ホーム">
+      <span class="logo__mark">Lueur</span>
+      <span class="logo__sub">NAIL SALON</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="メインメニュー">
+      <a class="nav__link" href="#concept">CONCEPT</a>
+      <a class="nav__link" href="#menu">MENU &amp; PRICE</a>
+      <a class="nav__link" href="#voice">VOICE</a>
+      <a class="nav__link" href="#access">ACCESS</a>
+      <a class="nav__link" href="#contact">CONTACT</a>
+      <a class="btn" href="#contact">ご予約・お問い合わせ</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="shell hero__grid">
+    <div class="hero__text">
+      <span class="hero__tag"><i></i>完全予約制 / お一人さま貸切サロン</span>
+
+      <h1 class="hero__copy">
+        指先から、<br>
+        <em>私を整える。</em>
+      </h1>
+
+      <p class="hero__sub">
+        肌に溶けるベージュを基調に、あなたの手そのものを美しく見せるデザインを。
+        落ち着いたプライベート空間で、爪の健康を守りながら、日常に寄り添う指先をお仕立てします。
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--lg" href="#contact">はじめてのご予約</a>
+        <a class="btn btn--ghost btn--lg" href="#menu">メニューと料金を見る</a>
+      </div>
+
+      <dl class="hero__meta">
+        <div>
+          <dt>OPEN</dt>
+          <dd>10:00 – 19:00</dd>
+        </div>
+        <div>
+          <dt>CLOSED</dt>
+          <dd>火曜・第3水曜</dd>
+        </div>
+        <div>
+          <dt>ACCESS</dt>
+          <dd>表参道駅 徒歩5分</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__card">
+        <span class="hero__blob hero__blob--a"></span>
+        <span class="hero__blob hero__blob--b"></span>
+      </div>
+
+      <svg class="hero__stamp" viewBox="0 0 120 120">
+        <defs>
+          <path id="circlePath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
+        </defs>
+        <circle cx="60" cy="60" r="52" fill="rgba(253,250,246,.92)"></circle>
+        <text font-family="Cormorant Garamond, serif" font-size="11.5" letter-spacing="3.4" fill="#7A5F45">
+          <textPath href="#circlePath" startOffset="0">SIMPLE · GENTLE · TIMELESS ·&nbsp;</textPath>
+        </text>
+        <text x="60" y="66" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="21" fill="#9A7B5C">est.</text>
+      </svg>
+
+      <div class="hero__badge">
+        <strong>4.9</strong>
+        <span>お客様満足度 / 1,200件</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span>SCROLL</span>
+    <i></i>
+  </div>
+</section>
+
+<!-- ================= CONCEPT ================= -->
+<section class="section section--tint" id="concept">
+  <div class="shell">
+    <div class="head-center reveal">
+      <span class="eyebrow">Concept</span>
+      <h2 class="section-title">
+        Beauty in the quiet details
+        <span class="jp">わたしらしさに、そっと寄り添う</span>
+      </h2>
+      <p class="section-lead">
+        流行を追いかけるよりも、明日からの毎日が少し嬉しくなること。<br>
+        Lueur は、肌なじみの良いニュアンスカラーと丁寧なケアで、<br>
+        「気づけばずっと見ていたくなる指先」を大切にしています。
+      </p>
+    </div>
+
+    <div class="concept__grid">
+      <article class="card reveal">
+        <span class="card__num">01</span>
+        <div class="card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c2.5 2.6 4 5.2 4 7.7A4 4 0 0 1 8 10.7C8 8.2 9.5 5.6 12 3Z"/>
+            <path d="M5 15c2.4 3.6 5.1 5.4 7 5.4s4.6-1.8 7-5.4"/>
+          </svg>
+        </div>
+        <h3>爪を育てる、やさしい施術</h3>
+        <p>フィルインを基本に、削りすぎない施術を徹底。自爪の厚みと水分を守りながら、通うほど健やかな指先へ導きます。</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="card__num">02</span>
+        <div class="card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M12 3.5v17M3.5 12h17"/>
+          </svg>
+        </div>
+        <h3>200色から選ぶ、あなたの一色</h3>
+        <p>肌の色みと季節に合わせて、ニュアンスベージュを中心に200色以上をご用意。カウンセリングで最適な一色をご提案します。</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="card__num">03</span>
+        <div class="card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V9l8-5 8 5v11"/>
+            <path d="M9.5 20v-6h5v6"/>
+          </svg>
+        </div>
+        <h3>誰にも邪魔されない、貸切の時間</h3>
+        <p>一日4名さま限定の完全予約制。会話も沈黙も自由な、静かなプライベート空間でゆっくりお過ごしいただけます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU & PRICE ================= -->
+<section class="section" id="menu">
+  <div class="shell">
+    <div class="head-center reveal">
+      <span class="eyebrow">Menu &amp; Price</span>
+      <h2 class="section-title">
+        Price List
+        <span class="jp">メニュー・料金表</span>
+      </h2>
+      <p class="section-lead">
+        表示価格はすべて税込・ケア込みの総額です。追加料金の発生する場合は、施術前に必ずご案内いたします。
+      </p>
+    </div>
+
+    <div class="price-tabs reveal" role="tablist" aria-label="メニューカテゴリ">
+      <button class="price-tab" id="tab-gel" role="tab" aria-controls="panel-gel" aria-selected="true" type="button">ジェルネイル</button>
+      <button class="price-tab" id="tab-care" role="tab" aria-controls="panel-care" aria-selected="false" type="button">ケア・ハンド</button>
+      <button class="price-tab" id="tab-option" role="tab" aria-controls="panel-option" aria-selected="false" type="button">オプション</button>
+    </div>
+
+    <div class="reveal">
+      <!-- Gel -->
+      <div class="price-panel" id="panel-gel" role="tabpanel" aria-labelledby="tab-gel" tabindex="0">
+        <div class="table-scroll">
+          <table class="price-table">
+            <caption>GEL NAIL ／ ジェルネイル（ケア・オフ込み）</caption>
+            <thead>
+              <tr>
+                <th scope="col">メニュー</th>
+                <th scope="col">所要時間</th>
+                <th scope="col" style="text-align:right;">料金（税込）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ワンカラー<small>肌なじみの良いベージュを中心に、200色からお選びいただけます。</small></th>
+                <td class="col-time">約90分</td>
+                <td class="col-price">¥7,700<small>〜</small></td>
+              </tr>
+              <tr>
+                <th scope="row">グラデーション / ラメ<small>伸びても目立ちにくい、オフィスにも馴染むデザイン。</small></th>
+                <td class="col-time">約100分</td>
+                <td class="col-price">¥8,800<small>〜</small></td>
+              </tr>
+              <tr>
+                <th scope="row">ニュアンスアート<span class="tag-pop">人気</span><small>マグネット・ミラー・くすみカラーを組み合わせた3〜5本デザイン。</small></th>
+                <td class="col-time">約120分</td>
+                <td class="col-price">¥11,000<small>〜</small></td>
+              </tr>
+              <tr>
+                <th scope="row">デザインおまかせコース<small>当日の気分と肌色から、担当がフルカスタムでご提案します。</small></th>
+                <td class="col-time">約140分</td>
+                <td class="col-price">¥13,200<small>〜</small></td>
+              </tr>
+              <tr>
+                <th scope="row">フットジェル ワンカラー<small>サンダルの季節に。角質ケアを含む足元のトータルメニュー。</small></th>
+                <td class="col-time">約90分</td>
+                <td class="col-price">¥9,900<small>〜</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Care -->
+      <div class="price-panel" id="panel-care" role="tabpanel" aria-labelledby="tab-care" tabindex="0" hidden>
+        <div class="table-scroll">
+          <table class="price-table">
+            <caption>CARE &amp; HAND ／ ケア・ハンドトリートメント</caption>
+            <thead>
+              <tr>
+                <th scope="col">メニュー</th>
+                <th scope="col">所要時間</th>
+                <th scope="col" style="text-align:right;">料金（税込）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ネイルケアのみ<small>甘皮処理・形成・バッフィング。素爪を美しく整えます。</small></th>
+                <td class="col-time">約60分</td>
+                <td class="col-price">¥5,500</td>
+              </tr>
+              <tr>
+                <th scope="row">ケア＋保湿トリートメント<span class="tag-pop">おすすめ</span><small>ハンドマッサージとオイルパックで、指先まで柔らかく。</small></th>
+                <td class="col-time">約75分</td>
+                <td class="col-price">¥7,150</td>
+              </tr>
+              <tr>
+                <th scope="row">自爪補強（ベースジェル）<small>薄く割れやすい爪に。透明感のある補強で日常を快適に。</small></th>
+                <td class="col-time">約70分</td>
+                <td class="col-price">¥6,600</td>
+              </tr>
+              <tr>
+                <th scope="row">メンズケア<small>清潔感のある指先へ。ツヤ出しまで含むベーシックコース。</small></th>
+                <td class="col-time">約50分</td>
+                <td class="col-price">¥4,950</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Option -->
+      <div class="price-panel" id="panel-option" role="tabpanel" aria-labelledby="tab-option" tabindex="0" hidden>
+        <div class="table-scroll">
+          <table class="price-table">
+            <caption>OPTION ／ オプション・追加メニュー</caption>
+            <thead>
+              <tr>
+                <th scope="col">メニュー</th>
+                <th scope="col">所要時間</th>
+                <th scope="col" style="text-align:right;">料金（税込）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">他店オフ<small>状態により追加料金をいただく場合がございます。</small></th>
+                <td class="col-time">約30分</td>
+                <td class="col-price">¥2,200</td>
+              </tr>
+              <tr>
+                <th scope="row">長さ出し（1本）<small>フォルム重視のスカルプ／チップ。折れた爪の補修にも。</small></th>
+                <td class="col-time">約10分</td>
+                <td class="col-price">¥660</td>
+              </tr>
+              <tr>
+                <th scope="row">アート追加（1本）<small>ラインアート・ホロ・パーツなど。デザインにより変動します。</small></th>
+                <td class="col-time">約10分</td>
+                <td class="col-price">¥330<small>〜</small></td>
+              </tr>
+              <tr>
+                <th scope="row">1週間以内のお直し<small>当サロン施術分は1本まで無料で対応いたします。</small></th>
+                <td class="col-time">約20分</td>
+                <td class="col-price">¥0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <ul class="price-note reveal">
+      <li>表示価格はすべて税込です。デザインや爪の状態により変動する場合がございます。</li>
+      <li>ご新規のお客様は初回20%OFF、当日のオフ代は無料でご案内しております。</li>
+      <li>お支払いは現金・各種クレジットカード・QRコード決済がご利用いただけます。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= VOICE ================= -->
+<section class="section section--tint" id="voice">
+  <div class="shell">
+    <div class="head-center reveal">
+      <span class="eyebrow">Voice</span>
+      <h2 class="section-title">
+        From our guests
+        <span class="jp">お客様の声</span>
+      </h2>
+    </div>
+
+    <div class="voice__grid">
+      <article class="voice-card reveal">
+        <span class="voice-card__stars" aria-label="5段階中5">★★★★★</span>
+        <p>「なりたい雰囲気だけ伝えたら、想像以上に肌が綺麗に見える色を選んでくださいました。もちも良く、4週間経っても浮きません。」</p>
+        <footer><i>M</i>30代・会社員 / ニュアンスアート</footer>
+      </article>
+      <article class="voice-card reveal">
+        <span class="voice-card__stars" aria-label="5段階中5">★★★★★</span>
+        <p>「爪が薄いのが長年の悩みでしたが、補強メニューに変えてから割れなくなりました。押しつけがましくない接客も居心地が良いです。」</p>
+        <footer><i>K</i>40代・自営業 / 自爪補強</footer>
+      </article>
+      <article class="voice-card reveal">
+        <span class="voice-card__stars" aria-label="5段階中4">★★★★☆</span>
+        <p>「静かな空間で、施術中はほとんど眠っていました。仕事帰りに寄れる立地と、時間ぴったりに終わる丁寧さがありがたいです。」</p>
+        <footer><i>A</i>20代・看護師 / ワンカラー</footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / ACCESS ================= -->
+<section class="section" id="contact">
+  <div class="shell">
+    <div class="head-center reveal">
+      <span class="eyebrow">Contact</span>
+      <h2 class="section-title">
+        Reservation
+        <span class="jp">ご予約・お問い合わせ</span>
+      </h2>
+      <p class="section-lead">
+        ご希望の日時とメニューをお知らせください。<br>
+        2営業日以内に、担当者よりご連絡いたします。
+      </p>
+    </div>
+
+    <div class="contact__grid">
+      <!-- Info -->
+      <div id="access">
+        <dl class="info-list reveal">
+          <div class="info-item">
+            <i aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>
+              </svg>
+            </i>
+            <div>
+              <dt>ACCESS</dt>
+              <dd>東京都港区南青山5-1-1 Lueur BLDG 3F<small>東京メトロ 表参道駅 B1出口より徒歩5分</small></dd>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8.6"/><path d="M12 7v5.2l3.4 2"/>
+              </svg>
+            </i>
+            <div>
+              <dt>OPENING HOURS</dt>
+              <dd>10:00 – 19:00（最終受付 17:30）<small>定休日：火曜・第3水曜・年末年始</small></dd>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 5.5h4l1.6 4-2.2 1.4a12 12 0 0 0 5.2 5.2l1.4-2.2 4 1.6v4a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3 7.1 1.5 1.5 0 0 1 4.5 5.5Z"/>
+              </svg>
+            </i>
+            <div>
+              <dt>TEL</dt>
+              <dd><a href="tel:0312345678">03-1234-5678</a><small>施術中は電話に出られない場合がございます</small></dd>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2.2"/><path d="m3.8 7 8.2 6 8.2-6"/>
+              </svg>
+            </i>
+            <div>
+              <dt>MAIL</dt>
+              <dd><a href="mailto:contact@lueur-nail.example">contact@lueur-nail.example</a><small>24時間受付・2営業日以内にご返信します</small></dd>
+            </div>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Form -->
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">お名前<span class="req">必須</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="山田 花子" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">メールアドレス<span class="req">必須</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="hana@example.com" required>
+          </div>
+          <div class="field">
+            <label for="tel">電話番号</label>
+            <input type="tel" id="tel" name="tel" autocomplete="tel" placeholder="090-1234-5678">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="menu">ご希望メニュー</label>
+            <select id="menu" name="menu">
+              <option value="">選択してください</option>
+              <option>ワンカラー</option>
+              <option>グラデーション / ラメ</option>
+              <option>ニュアンスアート</option>
+              <option>デザインおまかせコース</option>
+              <option>ネイルケア・トリートメント</option>
+              <option>まだ決まっていない / 相談したい</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">ご希望日</label>
+            <input type="date" id="date" name="date">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">ご相談内容</label>
+          <textarea id="message" name="message" placeholder="なりたいイメージ、爪のお悩み、ご希望の時間帯などをご記入ください。"></textarea>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="agree" name="agree" required>
+          <span><a href="#">プライバシーポリシー</a>に同意のうえ送信します。</span>
+        </label>
+
+        <button class="btn btn--block btn--lg" type="submit">この内容で送信する</button>
+        <p class="form__note">※ 送信後の自動返信メールが届かない場合は、お手数ですがお電話にてご連絡ください。</p>
+        <p class="form__done" id="formDone" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <div class="shell reveal">
+    <h2>はじめての方も、どうぞ気軽に。</h2>
+    <p>初回のお客様は施術料20%OFF・オフ代無料でご案内しております。</p>
+    <a class="btn btn--lg" href="#contact">空き状況を問い合わせる</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <span class="logo">
+          <span class="logo__mark">Lueur</span>
+          <span class="logo__sub">NAIL SALON</span>
+        </span>
+        <p>東京都港区南青山5-1-1 Lueur BLDG 3F<br>10:00 – 19:00 ／ 定休日：火曜・第3水曜</p>
+      </div>
+
+      <div>
+        <h4>MENU</h4>
+        <ul>
+          <li><a href="#concept">コンセプト</a></li>
+          <li><a href="#menu">メニュー・料金</a></li>
+          <li><a href="#voice">お客様の声</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>INFORMATION</h4>
+        <ul>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#contact">ご予約</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="tel:0312345678">03-1234-5678</a></li>
+          <li><a href="mailto:contact@lueur-nail.example">contact@lueur-nail.example</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base">
+      <span>&copy; <span id="year">2026</span> Lueur Nail Salon. All rights reserved.</span>
+      <span>Aoyama / Tokyo</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- header state ---- */
+  var header = document.getElementById('header');
+  var onScroll = function () {
+    header.classList.toggle('is-stuck', window.scrollY > 40);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---- mobile nav ---- */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('nav');
+  var closeNav = function () {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'メニューを開く');
+  };
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) closeNav();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeNav();
+  });
+
+  /* ---- price tabs ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.price-tab'));
+  var selectTab = function (tab) {
+    tabs.forEach(function (t) {
+      var selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+    });
+  };
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      var next = tabs[(i + dir + tabs.length) % tabs.length];
+      selectTab(next);
+      next.focus();
+    });
+  });
+
+  /* ---- reveal on scroll ---- */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    items.forEach(function (el, i) {
+      el.style.transitionDelay = (i % 3) * 90 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---- contact form (front-end only) ---- */
+  var form = document.getElementById('contactForm');
+  var done = document.getElementById('formDone');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    done.textContent = 'お問い合わせありがとうございます。内容を確認のうえ、2営業日以内にご連絡いたします。';
+    done.classList.add('is-visible');
+    form.reset();
+    done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  /* ---- year ---- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
